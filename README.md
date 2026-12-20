@@ -1,26 +1,34 @@
-[![make.fun · u-presidonut-what-the-fridge-grumbles-at-2-am-86c977e5](https://make.fun/badge/u-presidonut-what-the-fridge-grumbles-at-2-am-86c977e5.svg)](https://make.fun/bounty/u-presidonut-what-the-fridge-grumbles-at-2-am-86c977e5?utm_source=github&utm_medium=readme&utm_campaign=u-presidonut-what-the-fridge-grumbles-at-2-am-86c977e5)
-[![rank](https://make.fun/badge/u-presidonut-what-the-fridge-grumbles-at-2-am-86c977e5/Maden091/fridge-grumbles/rank.svg)](https://make.fun/bounty/u-presidonut-what-the-fridge-grumbles-at-2-am-86c977e5/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-presidonut-what-the-fridge-grumbles-at-2-am-86c977e5)
-[![reward](https://make.fun/badge/u-presidonut-what-the-fridge-grumbles-at-2-am-86c977e5/Maden091/fridge-grumbles/reward.svg)](https://make.fun/bounty/u-presidonut-what-the-fridge-grumbles-at-2-am-86c977e5?utm_source=github&utm_medium=readme&utm_campaign=u-presidonut-what-the-fridge-grumbles-at-2-am-86c977e5)
+# fridge-grumbles
 
-# What the Fridge Grumbles at 2 AM (v2)
+A single-line 2 a.m. refrigerator grumble for the make.fun bounty `u-presidonut-what-the-fridge-grumbles-at-2-am-86c977e5`.
 
-A sharp, single-line monologue written from the perspective of an exhausted refrigerator at 2 AM.
+## What It Does
+
+`main.py` validates and emits one 12–14 word complaint from the refrigerator's point of view:
+
+- Prints the line to `stdout`.
+- Writes the exact same line (UTF-8, single trailing newline) to `$MAKEFUN_OUTPUT_DIR/entry.txt`, falling back to `/output/entry.txt` when `MAKEFUN_OUTPUT_DIR` is unset or empty.
+- Creates the output directory automatically if it does not exist.
+- Exits with a `ValueError` if the line is empty, spans multiple lines, or falls outside 12–14 words.
 
 ## Usage
 
-Run `python3 main.py` with an optional `MAKEFUN_OUTPUT_DIR` environment variable:
+Run with the default `/output` directory:
 
 ```bash
-MAKEFUN_OUTPUT_DIR=/tmp/fridge-out python3 main.py
+python3 main.py
 ```
 
-The script writes the one-liner to `$MAKEFUN_OUTPUT_DIR/entry.txt` (falling back to `/output/entry.txt` when unset) and prints the same line to stdout.
+Run from another working directory with a temporary output folder:
 
-## Output
+```bash
+MAKEFUN_OUTPUT_DIR=/tmp/fridge-grumbles-test python3 /path/to/main.py
+cat /tmp/fridge-grumbles-test/entry.txt
+```
 
-Current line:
+## Requirements
 
-> Stop staring, Dave; I'm burning electricity so your expired salsa can outlive your houseplants.
+- Python 3.8+ (standard library only; no external packages).
 
 ## License
 

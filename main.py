@@ -1,23 +1,39 @@
-"""Entrypoint for What the Fridge Grumbles at 2 AM (v2)."""
+"""Emit a single-line 2 a.m. fridge grumble to stdout and entry.txt."""
 
-from pathlib import Path
 import os
+from pathlib import Path
 
-GRUMBLE = (
-    "Stop staring, Dave; I'm burning electricity so your expired salsa can outlive your houseplants."
-)
+GRUMBLE = "Kevin, you ignored May's leaking kimchi, stared inside twice, then drank olive brine."
+MIN_WORDS = 12
+MAX_WORDS = 14
+
+
+def validate_grumble(text: str) -> str:
+    """Ensure the entry is a single line strictly between 12 and 14 words."""
+    cleaned = text.strip()
+    if not cleaned or "\n" in cleaned or "\r" in cleaned:
+        raise ValueError("Grumble must be a single non-empty line.")
+    word_count = len(cleaned.split())
+    if not (MIN_WORDS <= word_count <= MAX_WORDS):
+        raise ValueError(
+            f"Grumble must have {MIN_WORDS}-{MAX_WORDS} words, got {word_count}."
+        )
+    return cleaned
 
 
 def resolve_output_path() -> Path:
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    return Path(output_dir) / "entry.txt"
+    """Return the target entry.txt path using MAKEFUN_OUTPUT_DIR or /output."""
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "").strip() or "/output"
+    target_dir = Path(output_dir)
+    target_dir.mkdir(parents=True, exist_ok=True)
+    return target_dir / "entry.txt"
 
 
 def main() -> None:
-    out_path = resolve_output_path()
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(GRUMBLE + "\n", encoding="utf-8")
-    print(GRUMBLE)
+    line = validate_grumble(GRUMBLE)
+    output_path = resolve_output_path()
+    output_path.write_text(f"{line}\n", encoding="utf-8")
+    print(line)
 
 
 if __name__ == "__main__":
