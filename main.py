@@ -1,39 +1,21 @@
-"""Emit a single-line 2 a.m. fridge grumble to stdout and entry.txt."""
+"""One-liner entry: the fridge grumbles at 2 AM.
+
+Prints the line to stdout and, when MAKEFUN_OUTPUT_DIR is set,
+writes the exact same line to entry.txt in that directory.
+"""
 
 import os
-from pathlib import Path
 
-GRUMBLE = "Kevin, you ignored May's leaking kimchi, stared inside twice, then drank olive brine."
-MIN_WORDS = 12
-MAX_WORDS = 14
+LINE = "That fish turned nine today; you sniffed me twice and blamed the yogurt."
 
 
-def validate_grumble(text: str) -> str:
-    """Ensure the entry is a single line strictly between 12 and 14 words."""
-    cleaned = text.strip()
-    if not cleaned or "\n" in cleaned or "\r" in cleaned:
-        raise ValueError("Grumble must be a single non-empty line.")
-    word_count = len(cleaned.split())
-    if not (MIN_WORDS <= word_count <= MAX_WORDS):
-        raise ValueError(
-            f"Grumble must have {MIN_WORDS}-{MAX_WORDS} words, got {word_count}."
-        )
-    return cleaned
-
-
-def resolve_output_path() -> Path:
-    """Return the target entry.txt path using MAKEFUN_OUTPUT_DIR or /output."""
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "").strip() or "/output"
-    target_dir = Path(output_dir)
-    target_dir.mkdir(parents=True, exist_ok=True)
-    return target_dir / "entry.txt"
-
-
-def main() -> None:
-    line = validate_grumble(GRUMBLE)
-    output_path = resolve_output_path()
-    output_path.write_text(f"{line}\n", encoding="utf-8")
-    print(line)
+def main():
+    print(LINE)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if output_dir:
+        os.makedirs(output_dir, exist_ok=True)
+        with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
+            f.write(LINE)
 
 
 if __name__ == "__main__":
